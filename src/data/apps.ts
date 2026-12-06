@@ -428,7 +428,7 @@ export const APPS_DATA: AppData[] = [
 
 export const BRAND_INFO = {
   name: 'KAVTORS',
-  tagline: 'Building Modern Digital Experiences',
+  tagline: 'Building Modern Digital Products',
   foundingYear: '2024',
   developerAccount: 'KAVTORS (Account ID: 7594727160353104737)',
   philosophy: [

@@ -129,7 +129,7 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} KAVTORS. All rights reserved. Building Modern Digital Experiences.</p>
+          <p>© {new Date().getFullYear()} KAVTORS. All rights reserved. Building Modern Digital Products.</p>
           <div className="flex items-center space-x-6">
             <span className="flex items-center gap-1.5">
               Designed with precision <Heart className="w-3.5 h-3.5 text-brand-cyan fill-brand-cyan" /> for mobile excellence

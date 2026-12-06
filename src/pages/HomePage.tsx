@@ -40,7 +40,7 @@ export const HomePage: React.FC = () => {
           </h1>
           
           <p className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-brand-cyan max-w-3xl mx-auto mb-6">
-            Building Modern Digital Experiences
+            Building Modern Digital Products
           </p>
 
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
