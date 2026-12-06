@@ -128,7 +128,13 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/98 backdrop-blur-2xl border-b border-slate-200 px-6 pt-4 pb-8 space-y-3 shadow-2xl animate-in slide-in-from-top-4 duration-200">
+        <div
+          className={`md:hidden px-6 pt-4 pb-8 space-y-3 shadow-2xl border-b transition-colors ${
+            isTransparent
+              ? 'bg-[#071A3B] border-white/10 text-white'
+              : 'bg-white border-slate-200 text-brand-textNavy'
+          }`}
+        >
           <div className="flex flex-col space-y-2">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
@@ -137,19 +143,33 @@ export const Navbar: React.FC = () => {
                   key={link.name}
                   to={link.path}
                   className={`px-4 py-3 rounded-xl text-base font-bold flex items-center justify-between transition-colors ${
-                    isActive
+                    isTransparent
+                      ? isActive
+                        ? 'bg-white/15 text-white'
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
+                      : isActive
                       ? 'bg-brand-lightBlue text-brand-royal'
-                      : 'text-brand-textNavy hover:bg-slate-50'
+                      : 'text-[#101E3B] hover:bg-slate-50'
                   }`}
                 >
                   <span>{link.name}</span>
-                  {isActive && <span className="w-2 h-2 rounded-full bg-brand-royal" />}
+                  {isActive && (
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        isTransparent ? 'bg-brand-cyan' : 'bg-brand-royal'
+                      }`}
+                    />
+                  )}
                 </Link>
               );
             })}
           </div>
 
-          <div className="pt-4 border-t border-slate-100">
+          <div
+            className={`pt-4 border-t ${
+              isTransparent ? 'border-white/15' : 'border-slate-100'
+            }`}
+          >
             <Link
               to="/apps"
               className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-brand-royal to-brand-electric shadow-lg shadow-brand-royal/30"

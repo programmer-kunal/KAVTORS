@@ -25,18 +25,19 @@ export const AboutPage: React.FC = () => {
 
       {/* Brand Visual Anchor */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-        <div className="relative rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-brand-navy aspect-[21/9] sm:aspect-[24/9]">
-          <img
-            src="/assets/brand/KAVTORS_Banner.png"
-            alt="KAVTORS Brand Visual"
-            className="w-full h-full object-cover object-center opacity-100"
-          />
-          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#040F24]/80 via-[#040F24]/25 to-transparent pointer-events-none" />
-          <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 text-white z-10 max-w-lg">
-            <h3 className="font-display text-xl sm:text-2xl font-bold">
+        <div className="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-white">
+          <div className="w-full aspect-[21/9] sm:aspect-[24/9] overflow-hidden bg-white">
+            <img
+              src="/assets/brand/KAVTORS_Banner.png"
+              alt="KAVTORS Brand Visual"
+              className="w-full h-full object-cover object-center opacity-100"
+            />
+          </div>
+          <div className="px-6 py-4 sm:px-10 sm:py-5 bg-brand-lightBlue/40 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 className="font-display text-base sm:text-lg font-bold text-brand-textNavy">
               {BRAND_INFO.tagline}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            <p className="text-xs sm:text-sm text-brand-slate font-medium">
               Established 2024 • Android Developer Account: {BRAND_INFO.developerAccount.split(' ')[0]}
             </p>
           </div>
