@@ -4,7 +4,6 @@ import { APPS_DATA } from '../data/apps';
 import type { ReleaseStatus } from '../data/apps';
 import { StatusBadge } from '../components/StatusBadge';
 import { ArrowRight, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
-import { GithubIcon } from '../components/Icons';
 
 export const AppsPage: React.FC = () => {
   const [filter, setFilter] = useState<'All' | ReleaseStatus>('All');
@@ -131,10 +130,10 @@ export const AppsPage: React.FC = () => {
                   </div>
 
                   {/* Action CTAs */}
-                  <div className="flex flex-wrap items-center gap-3 pt-4">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-4">
                     <Link
                       to={`/apps/${app.id}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all shadow-md group"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all shadow-md group min-h-[46px]"
                     >
                       <span>Explore Technical Details</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -145,27 +144,16 @@ export const AppsPage: React.FC = () => {
                         href={app.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md min-h-[46px]"
                       >
                         <ExternalLink className="w-4 h-4" />
                         <span>Get on Google Play</span>
                       </a>
                     ) : (
-                      <div className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200">
+                      <div className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 min-h-[46px]">
                         <span>Closed Testing Track • Launching Soon</span>
                       </div>
                     )}
-
-                    <a
-                      href={app.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:text-brand-navy bg-slate-100 hover:bg-slate-200 transition-colors"
-                      title="View GitHub Repository"
-                    >
-                      <GithubIcon className="w-4 h-4" />
-                      <span>Source Code</span>
-                    </a>
                   </div>
                 </div>
 
@@ -176,7 +164,7 @@ export const AppsPage: React.FC = () => {
                       Verified App Screens ({app.screenshots.length})
                     </h4>
                     <span className="text-[11px] text-brand-royal font-semibold">
-                      Authentic Repository Assets
+                      Authentic App Assets
                     </span>
                   </div>
 

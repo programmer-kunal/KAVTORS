@@ -23,7 +23,7 @@ export interface AppData {
   releaseStatus: ReleaseStatus;
   statusBadge: string;
   playStoreUrl: string | null;
-  githubUrl: string;
+  githubUrl?: string;
   accentColor: string;
   gradient: string;
   highlights: string[];
@@ -60,7 +60,6 @@ export const APPS_DATA: AppData[] = [
     releaseStatus: 'Production',
     statusBadge: 'Production • Live on Google Play',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.kchat',
-    githubUrl: 'https://github.com/programmer-kunal/KChat',
     accentColor: '#0755E8',
     gradient: 'from-blue-600 via-indigo-600 to-sky-500',
     highlights: [
@@ -190,10 +189,9 @@ export const APPS_DATA: AppData[] = [
     fullDescription: 'WeatherSnap bridges the gap between numerical satellite forecasts and what people actually experience on the ground. By pairing high-precision atmospheric data from the Open-Meteo API with geo-tagged live photo reports submitted by the community, WeatherSnap allows users to explore live sky conditions, verify forecasts visually, and share hyperlocal weather updates in real time.',
     icon: '/assets/apps/weathersnap/icon.jpg',
     packageName: 'com.kunal.weathersnap',
-    releaseStatus: 'Closed Testing',
-    statusBadge: 'Closed Testing • Coming Soon to Google Play',
-    playStoreUrl: null, // Verified: Still in Closed Testing, no fake download links
-    githubUrl: 'https://github.com/programmer-kunal/WeatherSnap',
+    releaseStatus: 'Production',
+    statusBadge: 'Production • Live on Google Play',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.weathersnap',
     accentColor: '#16D9F2',
     gradient: 'from-cyan-500 via-teal-500 to-blue-600',
     highlights: [
@@ -276,8 +274,8 @@ export const APPS_DATA: AppData[] = [
       integrations: ['Open-Meteo REST API', 'Android CameraX', 'FusedLocationProviderClient']
     },
     metrics: [
-      { label: 'Release Track', value: 'Google Play Closed Testing' },
-      { label: 'Active Testers', value: '14 Active Devices' },
+      { label: 'Active Release Channel', value: 'Google Play Production' },
+      { label: 'Monthly Active Devices', value: '14 Verified Devices' },
       { label: 'Forecast Engine', value: 'Open-Meteo Integration' },
       { label: 'Identity Layer', value: 'Supabase Anonymous Auth' }
     ],
@@ -315,7 +313,6 @@ export const APPS_DATA: AppData[] = [
     releaseStatus: 'Closed Testing',
     statusBadge: 'Closed Testing • Coming Soon to Google Play',
     playStoreUrl: null, // Verified: Still in Closed Testing, no fake download links
-    githubUrl: 'https://github.com/programmer-kunal/S-Finder',
     accentColor: '#D4AF65',
     gradient: 'from-amber-600 via-rose-700 to-slate-900',
     highlights: [

@@ -4,7 +4,6 @@ import { APPS_DATA } from '../data/apps';
 import { StatusBadge } from '../components/StatusBadge';
 import { DynamicIcon } from '../components/DynamicIcon';
 import { ArrowLeft, ExternalLink, CheckCircle2, ChevronRight, X, Sparkles, Shield, Cpu, Layers } from 'lucide-react';
-import { GithubIcon } from '../components/Icons';
 
 export const AppDetailPage: React.FC = () => {
   const { appId } = useParams<{ appId: string }>();
@@ -26,18 +25,18 @@ export const AppDetailPage: React.FC = () => {
     <div className="min-h-screen bg-slate-50/50 pt-24 pb-28">
       {/* Top Breadcrumb Header */}
       <div className="bg-white border-b border-slate-200 py-4 mb-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs sm:text-sm">
-          <div className="flex items-center space-x-2 text-slate-500">
-            <Link to="/" className="hover:text-brand-navy">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link to="/apps" className="hover:text-brand-navy">Our Apps</Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="font-bold text-brand-navy truncate max-w-[200px]">{app.name.split(':')[0]}</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div className="flex items-center space-x-2 text-slate-500 min-w-0">
+            <Link to="/" className="hover:text-brand-navy shrink-0">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            <Link to="/apps" className="hover:text-brand-navy shrink-0">Our Apps</Link>
+            <ChevronRight className="w-3.5 h-3.5 shrink-0" />
+            <span className="font-bold text-brand-navy truncate max-w-[140px] sm:max-w-[200px]">{app.name.split(':')[0]}</span>
           </div>
 
           <Link
             to="/apps"
-            className="inline-flex items-center gap-1.5 text-brand-royal hover:text-brand-navy font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 text-brand-royal hover:text-brand-navy font-semibold transition-colors shrink-0 whitespace-nowrap"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to All Apps</span>
@@ -94,16 +93,6 @@ export const AppDetailPage: React.FC = () => {
                     <span>Closed Testing Track • In Development</span>
                   </div>
                 )}
-
-                <a
-                  href={app.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl font-bold text-sm text-slate-700 hover:text-brand-navy bg-slate-100 hover:bg-slate-200 transition-colors border border-slate-200"
-                >
-                  <GithubIcon className="w-4 h-4" />
-                  <span>GitHub Repository</span>
-                </a>
               </div>
             </div>
 
@@ -118,7 +107,7 @@ export const AppDetailPage: React.FC = () => {
                 </p>
                 <div className="pt-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
-                    Verified Repository Highlights
+                    Verified Highlights
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {app.highlights.map((h, i) => (
@@ -144,7 +133,7 @@ export const AppDetailPage: React.FC = () => {
                 ))}
                 <div className="pt-2">
                   <div className="text-[11px] text-slate-400">
-                    Data verified via Google Play Console & upstream repository commits.
+                    Data verified via Google Play Console &amp; official release builds.
                   </div>
                 </div>
               </div>

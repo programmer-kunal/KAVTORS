@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ShieldCheck, Heart } from 'lucide-react';
-import { GithubIcon } from './Icons';
+import { ArrowUpRight, ShieldCheck, Heart, Mail } from 'lucide-react';
 import { APPS_DATA, BRAND_INFO } from '../data/apps';
 
 export const Footer: React.FC = () => {
@@ -118,13 +117,11 @@ export const Footer: React.FC = () => {
 
             <div className="mt-6 pt-4 border-t border-slate-800">
               <a
-                href="https://github.com/programmer-kunal"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:kavtors7@gmail.com"
                 className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors"
               >
-                <GithubIcon className="w-4 h-4" />
-                <span>GitHub @programmer-kunal</span>
+                <Mail className="w-4 h-4 text-brand-cyan" />
+                <span>kavtors7@gmail.com</span>
               </a>
             </div>
           </div>

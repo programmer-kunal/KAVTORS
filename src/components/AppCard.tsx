@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import type { AppData } from '../data/apps';
 import { StatusBadge } from './StatusBadge';
 import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
-import { GithubIcon } from './Icons';
 
 interface AppCardProps {
   app: AppData;
@@ -102,14 +101,14 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
       </div>
 
       {/* Footer Actions */}
-      <div className="p-6 sm:p-8 pt-0 bg-slate-50/50 border-t border-slate-100 mt-auto">
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="p-6 sm:p-7 pt-5 bg-slate-50/50 border-t border-slate-100 mt-auto">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           <Link
             to={`/apps/${app.id}`}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all duration-200 shadow-sm"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all duration-200 shadow-sm whitespace-nowrap"
           >
             <span>Explore Details</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
           </Link>
 
           {app.releaseStatus === 'Production' && app.playStoreUrl ? (
@@ -117,31 +116,20 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
               href={app.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-white bg-[#01875f] hover:bg-[#01704f] transition-colors shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-colors shadow-sm shrink-0 whitespace-nowrap"
               title="Get it on Google Play"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
               <span>Google Play</span>
             </a>
           ) : (
             <span
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 border border-slate-200 cursor-default"
+              className="inline-flex items-center justify-center gap-1.5 px-4 h-11 rounded-xl text-xs sm:text-sm font-medium text-slate-600 bg-slate-100 border border-slate-200 cursor-default shrink-0 whitespace-nowrap"
               title="Coming to Google Play after closed testing"
             >
               <span>Coming Soon</span>
             </span>
           )}
-
-          <a
-            href={app.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center p-2.5 rounded-xl text-slate-600 hover:text-brand-navy hover:bg-slate-200/60 border border-slate-200 transition-colors"
-            title="View verified source code on GitHub"
-            aria-label="GitHub Repository"
-          >
-            <GithubIcon className="w-4 h-4" />
-          </a>
         </div>
       </div>
     </div>

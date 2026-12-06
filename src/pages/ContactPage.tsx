@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle, ShieldCheck, Sparkles } from 'lucide-react';
-import { GithubIcon } from '../components/Icons';
 import { BRAND_INFO } from '../data/apps';
 
 interface FormData {
@@ -69,7 +68,7 @@ export const ContactPage: React.FC = () => {
       setSubmitStatus('success');
       const subjectEncoded = encodeURIComponent(`[KAVTORS Inquiry] ${formData.subject}`);
       const bodyEncoded = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-      const link = `mailto:contact@kavtors.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
+      const link = `mailto:kavtors7@gmail.com?subject=${subjectEncoded}&body=${bodyEncoded}`;
       setMailtoGenerated(link);
     }, 700);
   };
@@ -86,7 +85,7 @@ export const ContactPage: React.FC = () => {
             Connect with KAVTORS
           </h1>
           <p className="mt-4 text-base sm:text-lg text-brand-slate leading-relaxed">
-            Have questions regarding our applications, closed testing tracks, or technical architecture? Send us a message or connect through our open developer channels.
+            Have questions regarding our applications, closed testing tracks, or technical architecture? Send us a message or connect via our official email.
           </p>
         </div>
 
@@ -270,19 +269,17 @@ export const ContactPage: React.FC = () => {
 
                 <div className="flex items-start gap-3.5">
                   <div className="w-10 h-10 rounded-xl bg-brand-lightBlue text-brand-royal flex items-center justify-center shrink-0">
-                    <GithubIcon className="w-5 h-5" />
+                    <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">GitHub Organization</div>
+                    <div className="text-xs text-slate-400 font-bold uppercase tracking-wider">Official Email</div>
                     <a
-                      href="https://github.com/programmer-kunal"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="mailto:kavtors7@gmail.com"
                       className="font-bold text-brand-royal hover:underline mt-0.5 block"
                     >
-                      @programmer-kunal
+                      kavtors7@gmail.com
                     </a>
-                    <div className="text-xs text-slate-500">Public issues, feature requests & code repositories</div>
+                    <div className="text-xs text-slate-500">Direct inquiries, app support &amp; feedback</div>
                   </div>
                 </div>
               </div>
@@ -298,7 +295,7 @@ export const ContactPage: React.FC = () => {
                 Interested in Closed Testing?
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                If you would like early access to WeatherSnap or S Finder on the Google Play closed testing tracks, include your Google Play account email in your inquiry message!
+                If you would like early access to S Finder on the Google Play closed testing track, include your Google Play account email in your inquiry message!
               </p>
             </div>
           </div>

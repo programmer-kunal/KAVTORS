@@ -169,7 +169,7 @@ export const AboutPage: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Terminal className="w-5 h-5 text-brand-cyan shrink-0 mt-0.5" />
                   <p className="text-sm text-slate-300">
-                    <strong className="text-white">Transparent Architecture:</strong> Open repositories allowing anyone to audit implementations and verify security claims.
+                    <strong className="text-white">Transparent Architecture:</strong> Built on clean MVVM Kotlin standards and verified Google Play security practices.
                   </p>
                 </div>
               </div>
@@ -196,8 +196,8 @@ export const AboutPage: React.FC = () => {
                   <span className="font-bold text-white">3 Verified Ecosystem Apps</span>
                 </div>
                 <div className="flex justify-between py-2">
-                  <span className="text-slate-400">Open Repositories</span>
-                  <span className="font-bold text-white">Public Source Code on GitHub</span>
+                  <span className="text-slate-400">Primary Stack</span>
+                  <span className="font-bold text-white">Kotlin &amp; Jetpack Compose</span>
                 </div>
               </div>
 
