@@ -64,7 +64,7 @@ export const Navbar: React.FC = () => {
               <span className={`text-[10px] tracking-widest uppercase font-medium -mt-1 transition-colors duration-300 ${
                 isTransparent ? 'text-brand-cyan' : 'text-brand-royal'
               }`}>
-                Digital Systems
+                People Driven
               </span>
             </div>
           </Link>
