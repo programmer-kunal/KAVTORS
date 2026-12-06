@@ -29,9 +29,9 @@ export const AboutPage: React.FC = () => {
           <img
             src="/assets/brand/KAVTORS_Banner.png"
             alt="KAVTORS Brand Visual"
-            className="w-full h-full object-cover object-center opacity-85"
+            className="w-full h-full object-cover object-center opacity-100"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-transparent to-brand-navy/30" />
+          <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#040F24]/80 via-[#040F24]/25 to-transparent pointer-events-none" />
           <div className="absolute bottom-6 left-6 sm:bottom-10 sm:left-10 text-white z-10 max-w-lg">
             <h3 className="font-display text-xl sm:text-2xl font-bold">
               {BRAND_INFO.tagline}
