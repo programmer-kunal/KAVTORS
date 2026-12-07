@@ -310,9 +310,9 @@ export const APPS_DATA: AppData[] = [
     fullDescription: 'S Finder is an entertainment discovery application developed under the KAVTORS brand ("From KAVTORS"). Built with Kotlin, Jetpack Compose, and an ultra-fast Cloudflare Workers + D1 backend, S Finder eliminates the frustration of tip-of-the-tongue movie searches. Users can search using natural story descriptions, cinematic tropes, mood preferences, remembered scenes, or conversational Hindi/Hinglish phrasing.',
     icon: '/assets/apps/sfinder/icon.jpg',
     packageName: 'com.kunal.sfinder',
-    releaseStatus: 'Closed Testing',
-    statusBadge: 'Closed Testing • Coming Soon to Google Play',
-    playStoreUrl: null, // Verified: Still in Closed Testing, no fake download links
+    releaseStatus: 'Production',
+    statusBadge: 'Production • Live on Google Play',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.sfinder',
     accentColor: '#D4AF65',
     gradient: 'from-amber-600 via-rose-700 to-slate-900',
     highlights: [
@@ -396,7 +396,7 @@ export const APPS_DATA: AppData[] = [
       integrations: ['TVmaze REST API for metadata enrichment and verified posters']
     },
     metrics: [
-      { label: 'Release Track', value: 'Google Play Closed Testing' },
+      { label: 'Active Release Channel', value: 'Google Play Production' },
       { label: 'Edge Latency', value: '<50ms via Cloudflare Workers' },
       { label: 'Search Model', value: 'Hybrid FTS5 + Gemini Flash' },
       { label: 'Test Coverage', value: '227 Verified Backend Tests' }

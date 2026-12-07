@@ -295,7 +295,7 @@ export const ContactPage: React.FC = () => {
                 Interested in Closed Testing?
               </h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                If you would like early access to S Finder on the Google Play closed testing track, include your Google Play account email in your inquiry message!
+                Want early access to upcoming KAVTORS apps and upcoming beta features on Google Play? Include your Google Play account email in your inquiry message to join our tester community!
               </p>
             </div>
           </div>
