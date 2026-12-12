@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import type { AppData } from '../data/apps';
 import { StatusBadge } from './StatusBadge';
-import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
+import { ArrowRight, ExternalLink, Sparkles, Globe } from 'lucide-react';
 
 interface AppCardProps {
   app: AppData;
@@ -105,7 +105,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           <Link
             to={`/apps/${app.id}`}
-            className="flex-1 inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all duration-200 shadow-sm whitespace-nowrap"
+            className="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 h-11 min-h-[44px] rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all duration-200 shadow-sm whitespace-nowrap"
           >
             <span>Explore Details</span>
             <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
@@ -131,6 +131,18 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
             </span>
           )}
         </div>
+
+        {app.websiteUrl && (
+          <a
+            href={app.websiteUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 transition-colors shadow-sm whitespace-nowrap"
+          >
+            <Globe className="w-4 h-4 shrink-0" />
+            <span>Visit Website</span>
+          </a>
+        )}
       </div>
     </div>
   );

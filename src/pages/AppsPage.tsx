@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { APPS_DATA } from '../data/apps';
 import type { ReleaseStatus } from '../data/apps';
 import { StatusBadge } from '../components/StatusBadge';
-import { ArrowRight, ExternalLink, CheckCircle2, Layers } from 'lucide-react';
+import { ArrowRight, ExternalLink, CheckCircle2, Layers, Globe } from 'lucide-react';
 
 export const AppsPage: React.FC = () => {
   const [filter, setFilter] = useState<'All' | ReleaseStatus>('All');
@@ -133,10 +133,10 @@ export const AppsPage: React.FC = () => {
                   <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-4">
                     <Link
                       to={`/apps/${app.id}`}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all shadow-md group min-h-[46px]"
+                      className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all shadow-md group whitespace-nowrap"
                     >
                       <span>Explore Technical Details</span>
-                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
                     </Link>
 
                     {app.releaseStatus === 'Production' && app.playStoreUrl ? (
@@ -144,15 +144,27 @@ export const AppsPage: React.FC = () => {
                         href={app.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md min-h-[46px]"
+                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md whitespace-nowrap"
                       >
-                        <ExternalLink className="w-4 h-4" />
+                        <ExternalLink className="w-4 h-4 shrink-0" />
                         <span>Get on Google Play</span>
                       </a>
                     ) : (
-                      <div className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 min-h-[46px]">
+                      <div className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 whitespace-nowrap">
                         <span>Closed Testing Track • Launching Soon</span>
                       </div>
+                    )}
+
+                    {app.websiteUrl && (
+                      <a
+                        href={app.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 transition-colors shadow-sm whitespace-nowrap"
+                      >
+                        <Globe className="w-4 h-4 shrink-0" />
+                        <span>Visit Website</span>
+                      </a>
                     )}
                   </div>
                 </div>

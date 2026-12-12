@@ -3,7 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { APPS_DATA } from '../data/apps';
 import { StatusBadge } from '../components/StatusBadge';
 import { DynamicIcon } from '../components/DynamicIcon';
-import { ArrowLeft, ExternalLink, CheckCircle2, ChevronRight, X, Sparkles, Shield, Cpu, Layers } from 'lucide-react';
+import { ArrowLeft, ExternalLink, CheckCircle2, ChevronRight, X, Sparkles, Shield, Cpu, Layers, Globe } from 'lucide-react';
 
 export const AppDetailPage: React.FC = () => {
   const { appId } = useParams<{ appId: string }>();
@@ -82,16 +82,28 @@ export const AppDetailPage: React.FC = () => {
                     href={app.playStoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 h-11 rounded-xl font-bold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md whitespace-nowrap"
                   >
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-4 h-4 shrink-0" />
                     <span>Get on Google Play</span>
                   </a>
                 ) : (
-                  <div className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200">
-                    <Sparkles className="w-4 h-4 text-amber-600" />
+                  <div className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl text-xs sm:text-sm font-semibold text-amber-800 bg-amber-50 border border-amber-200 whitespace-nowrap">
+                    <Sparkles className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>Closed Testing Track • In Development</span>
                   </div>
+                )}
+
+                {app.websiteUrl && (
+                  <a
+                    href={app.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 h-11 rounded-xl font-semibold text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 transition-colors shadow-sm whitespace-nowrap"
+                  >
+                    <Globe className="w-4 h-4 shrink-0" />
+                    <span>Visit Website</span>
+                  </a>
                 )}
               </div>
             </div>

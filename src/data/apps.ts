@@ -23,6 +23,7 @@ export interface AppData {
   releaseStatus: ReleaseStatus;
   statusBadge: string;
   playStoreUrl: string | null;
+  websiteUrl?: string;
   githubUrl?: string;
   accentColor: string;
   gradient: string;
@@ -60,6 +61,7 @@ export const APPS_DATA: AppData[] = [
     releaseStatus: 'Production',
     statusBadge: 'Production • Live on Google Play',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.kchat',
+    websiteUrl: 'https://webkchat.vercel.app',
     accentColor: '#0755E8',
     gradient: 'from-blue-600 via-indigo-600 to-sky-500',
     highlights: [
@@ -313,6 +315,7 @@ export const APPS_DATA: AppData[] = [
     releaseStatus: 'Production',
     statusBadge: 'Production • Live on Google Play',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.sfinder',
+    websiteUrl: 'https://websfinder.vercel.app',
     accentColor: '#D4AF65',
     gradient: 'from-amber-600 via-rose-700 to-slate-900',
     highlights: [
