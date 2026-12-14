@@ -194,6 +194,7 @@ export const APPS_DATA: AppData[] = [
     releaseStatus: 'Production',
     statusBadge: 'Production • Live on Google Play',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.kunal.weathersnap',
+    websiteUrl: 'https://webweathersnap.vercel.app',
     accentColor: '#16D9F2',
     gradient: 'from-cyan-500 via-teal-500 to-blue-600',
     highlights: [
