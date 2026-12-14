@@ -40,7 +40,7 @@ All three KAVTORS flagship applications are live in **Production** on Google Pla
 | :--- | :--- | :--- | :--- |
 | **K Chat** | AI-Powered Messaging | 🟢 Production | [Google Play](https://play.google.com/store/apps/details?id=com.kunal.kchat) · [Website](https://webkchat.vercel.app) · [GitHub](https://github.com/programmer-kunal/KChat) |
 | **S Finder** | Smart Entertainment Discovery | 🟢 Production | [Google Play](https://play.google.com/store/apps/details?id=com.kunal.sfinder) · [Website](https://websfinder.vercel.app) · [GitHub](https://github.com/programmer-kunal/S-Finder) |
-| **WeatherSnap** | Live Crowd-Sourced Weather | 🟢 Production | [Google Play](https://play.google.com/store/apps/details?id=com.kunal.weathersnap) · [GitHub](https://github.com/programmer-kunal/WeatherSnap) |
+| **WeatherSnap** | Live Crowd-Sourced Weather | 🟢 Production | [Google Play](https://play.google.com/store/apps/details?id=com.kunal.weathersnap) · [Website](https://webweathersnap.vercel.app) · [GitHub](https://github.com/programmer-kunal/WeatherSnap) |
 
 ---
 
@@ -100,6 +100,7 @@ All three KAVTORS flagship applications are live in **Production** on Google Pla
 </p>
 
 [![Get WeatherSnap on Google Play](https://img.shields.io/badge/Google%20Play-WeatherSnap-34A853?style=flat-square&logo=googleplay&logoColor=white)](https://play.google.com/store/apps/details?id=com.kunal.weathersnap)
+[![Visit WeatherSnap Website](https://img.shields.io/badge/Website-webweathersnap.vercel.app-0755E8?style=flat-square&logo=googlechrome&logoColor=white)](https://webweathersnap.vercel.app)
 
 ---
 
