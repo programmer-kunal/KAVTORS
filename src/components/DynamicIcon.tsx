@@ -12,7 +12,6 @@ import {
   Filter,
   UserCheck,
   HardDrive,
-  Sparkles,
   Compass,
   Languages,
   CheckCircle2,
@@ -39,7 +38,6 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Filter,
   UserCheck,
   HardDrive,
-  Sparkles,
   Compass,
   Languages,
   CheckCircle2,
@@ -59,6 +57,6 @@ interface DynamicIconProps {
 }
 
 export const DynamicIcon: React.FC<DynamicIconProps> = ({ name, className = 'w-5 h-5', size }) => {
-  const IconComponent = ICON_MAP[name] || Sparkles;
+  const IconComponent = ICON_MAP[name] || Layers;
   return <IconComponent className={className} size={size} />;
 };

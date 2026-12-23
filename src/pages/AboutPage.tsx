@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND_INFO } from '../data/apps';
 import { DynamicIcon } from '../components/DynamicIcon';
-import { ArrowRight, Sparkles, CheckCircle2, ShieldCheck, Heart, Terminal, Compass } from 'lucide-react';
+import { ArrowRight, Eye, CheckCircle2, ShieldCheck, Heart, Terminal, Compass } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
   return (
@@ -77,7 +77,7 @@ export const AboutPage: React.FC = () => {
           {/* Vision */}
           <div className="p-8 sm:p-12 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
             <div className="w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center font-bold">
-              <Sparkles className="w-6 h-6 text-brand-cyan" />
+              <Eye className="w-6 h-6 text-brand-cyan" />
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-brand-textNavy">
               Our Vision

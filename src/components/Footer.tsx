@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ShieldCheck, Heart, Mail } from 'lucide-react';
-import { APPS_DATA, BRAND_INFO } from '../data/apps';
+import { APPS_DATA } from '../data/apps';
 
 export const Footer: React.FC = () => {
   return (
@@ -14,21 +14,22 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8 mb-16">
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-6">
-            <Link to="/" className="flex items-center space-x-3 group">
-              <div className="relative w-11 h-11 rounded-xl overflow-hidden shadow-glow-sm bg-brand-navy border border-brand-royal/30">
-                <img
-                  src="/assets/brand/KAVTORS_Logo.png"
-                  alt="KAVTORS Logo"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div>
-                <span className="font-display text-2xl font-black tracking-wider text-white">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2.5 group transition-opacity duration-200 hover:opacity-95"
+            >
+              <img
+                src="/assets/brand/KAVTORS_Mark.png"
+                alt="KAVTORS Logo"
+                className="h-[34px] sm:h-[36px] w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.01]"
+              />
+              <div className="flex flex-col justify-center">
+                <span className="font-display text-[19px] sm:text-[20px] font-bold leading-none tracking-[0.06em] uppercase text-white">
                   KAVTORS
                 </span>
-                <p className="text-xs text-brand-cyan font-medium tracking-wider uppercase">
-                  {BRAND_INFO.tagline}
-                </p>
+                <span className="mt-1 leading-none font-medium text-[9px] sm:text-[9.5px] tracking-[0.22em] uppercase whitespace-nowrap text-[#7FA4CC]">
+                  PEOPLE DRIVEN
+                </span>
               </div>
             </Link>
 

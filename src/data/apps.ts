@@ -331,7 +331,7 @@ export const APPS_DATA: AppData[] = [
       {
         title: 'Natural-Language Story Recall',
         description: 'Search using vague memories, fragmented plotlines, or distinctive scenes when you have completely forgotten the film or show title.',
-        iconName: 'Sparkles'
+        iconName: 'Search'
       },
       {
         title: 'Deep Trope & Mood Matching',

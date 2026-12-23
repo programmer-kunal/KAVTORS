@@ -133,10 +133,10 @@ export const AppsPage: React.FC = () => {
                   <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-4">
                     <Link
                       to={`/apps/${app.id}`}
-                      className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all shadow-md group whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal hover:-translate-y-0.5 transition-all duration-200 shadow-md group whitespace-nowrap"
                     >
                       <span>Explore Technical Details</span>
-                      <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform duration-200" />
                     </Link>
 
                     {app.releaseStatus === 'Production' && app.playStoreUrl ? (
@@ -144,7 +144,7 @@ export const AppsPage: React.FC = () => {
                         href={app.playStoreUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-all shadow-md whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm text-white bg-[#01875f] hover:bg-[#01704f] hover:-translate-y-0.5 transition-all duration-200 shadow-md whitespace-nowrap"
                       >
                         <ExternalLink className="w-4 h-4 shrink-0" />
                         <span>Get on Google Play</span>
@@ -160,7 +160,7 @@ export const AppsPage: React.FC = () => {
                         href={app.websiteUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 transition-colors shadow-sm whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl font-semibold text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 hover:-translate-y-0.5 transition-all duration-200 shadow-sm whitespace-nowrap"
                       >
                         <Globe className="w-4 h-4 shrink-0" />
                         <span>Visit Website</span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, CheckCircle2, AlertCircle, ShieldCheck, Sparkles } from 'lucide-react';
+import { Mail, Send, CheckCircle2, AlertCircle, ShieldCheck, Users } from 'lucide-react';
 import { BRAND_INFO } from '../data/apps';
 
 interface FormData {
@@ -288,7 +288,7 @@ export const ContactPage: React.FC = () => {
             {/* Closed Testing Notice Card */}
             <div className="p-8 rounded-3xl bg-gradient-to-br from-brand-navy to-brand-darkNavy text-white shadow-xl space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-brand-cyan text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5" />
+                <Users className="w-3.5 h-3.5" />
                 <span>Tester Community</span>
               </div>
               <h4 className="font-display text-lg font-bold text-white">

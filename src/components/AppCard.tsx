@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import type { AppData } from '../data/apps';
 import { StatusBadge } from './StatusBadge';
-import { ArrowRight, ExternalLink, Sparkles, Globe } from 'lucide-react';
+import { ArrowRight, ExternalLink, Check, Globe } from 'lucide-react';
 
 interface AppCardProps {
   app: AppData;
@@ -63,7 +63,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
                 key={feature.title}
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-lightBlue text-brand-textNavy border border-brand-royal/10"
               >
-                <Sparkles className="w-3 h-3 text-brand-electric" />
+                <Check className="w-3 h-3 text-brand-royal shrink-0" />
                 <span>{feature.title}</span>
               </span>
             ))}
@@ -105,10 +105,10 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
           <Link
             to={`/apps/${app.id}`}
-            className="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 h-11 min-h-[44px] rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal transition-all duration-200 shadow-sm whitespace-nowrap"
+            className="sm:flex-1 inline-flex items-center justify-center gap-2 px-4 h-11 min-h-[44px] rounded-xl font-bold text-sm bg-brand-navy text-white hover:bg-brand-royal hover:-translate-y-0.5 transition-all duration-200 shadow-sm whitespace-nowrap"
           >
             <span>Explore Details</span>
-            <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform duration-200" />
           </Link>
 
           {app.releaseStatus === 'Production' && app.playStoreUrl ? (
@@ -116,7 +116,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
               href={app.playStoreUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#01875f] hover:bg-[#01704f] transition-colors shadow-sm shrink-0 whitespace-nowrap"
+              className="inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm text-white bg-[#01875f] hover:bg-[#01704f] hover:-translate-y-0.5 transition-all duration-200 shadow-sm shrink-0 whitespace-nowrap"
               title="Get it on Google Play"
             >
               <ExternalLink className="w-4 h-4 shrink-0" />
@@ -137,7 +137,7 @@ export const AppCard: React.FC<AppCardProps> = ({ app, featured = false }) => {
             href={app.websiteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 transition-colors shadow-sm whitespace-nowrap"
+            className="mt-2.5 w-full inline-flex items-center justify-center gap-2 px-4 h-11 rounded-xl font-semibold text-xs sm:text-sm bg-white border border-slate-200 text-[#101E3B] hover:border-brand-royal hover:text-brand-royal hover:bg-brand-lightBlue/40 hover:-translate-y-0.5 transition-all duration-200 shadow-sm whitespace-nowrap"
           >
             <Globe className="w-4 h-4 shrink-0" />
             <span>Visit Website</span>

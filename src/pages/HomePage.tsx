@@ -1,91 +1,131 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Shield, Zap, ChevronRight, Terminal } from 'lucide-react';
+import { ArrowRight, Shield, Zap, Terminal, Cpu } from 'lucide-react';
 import { APPS_DATA, BRAND_INFO } from '../data/apps';
 import { AppCard } from '../components/AppCard';
 import { DynamicIcon } from '../components/DynamicIcon';
+import { LiveBannerStage } from '../components/LiveBannerStage';
+
+const APP_SUBTITLES: Record<string, string> = {
+  kchat: 'Messaging',
+  weathersnap: 'Weather',
+  sfinder: 'Discovery',
+};
 
 export const HomePage: React.FC = () => {
+  const productionApps = APPS_DATA.filter((app) => app.releaseStatus === 'Production');
+
   return (
     <div className="min-h-screen bg-white">
       {/* =========================================================================
-          HERO SECTION (Inspired by KAVTORS Banner: Blue Mountains, Lake, Orbit)
+          HERO SECTION — Editorial Asymmetric Split-Stage
          ========================================================================= */}
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden bg-brand-darkNavy text-white pt-24 pb-20">
-        {/* Background Banner with Opacity and Gradient Masks */}
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/assets/brand/KAVTORS_Banner.png"
-            alt="KAVTORS Brand Banner Background"
-            className="w-full h-full object-cover object-center opacity-45 scale-105 transform motion-safe:animate-pulse-slow"
-          />
-          {/* Multi-layer atmospheric gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-brand-darkNavy via-brand-navy/60 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-darkNavy/80 via-transparent to-brand-darkNavy/80" />
-          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-brand-royal/25 rounded-full blur-[140px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/3 w-[400px] h-[300px] bg-brand-cyan/20 rounded-full blur-[120px] pointer-events-none" />
-        </div>
+      <section
+        className="relative overflow-x-clip text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 lg:min-h-[700px] flex items-center"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 70% at 74% 52%, #0A2147 0%, #071A3B 45%, #061329 100%)',
+        }}
+      >
+        {/* Barely visible 2.5% hairline texture fading radially at edges */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundSize: '48px 48px',
+            backgroundImage:
+              'linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px)',
+            maskImage:
+              'radial-gradient(ellipse 75% 72% at 55% 50%, black 15%, transparent 82%)',
+            WebkitMaskImage:
+              'radial-gradient(ellipse 75% 72% at 55% 50%, black 15%, transparent 82%)',
+          }}
+        />
 
-        {/* Hero Content */}
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-8">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-brand-cyan mb-8 shadow-glow-sm">
-            <span className="w-2 h-2 rounded-full bg-brand-cyan animate-ping" />
-            <span>Official Technology Brand & Digital Ecosystem</span>
-          </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full">
+          <div className="grid grid-cols-1 lg:grid-cols-[46fr_54fr] gap-10 lg:gap-12 items-center">
+            {/* Left Column: Editorial Copy, Sharp Buttons & Unified Live App Dock */}
+            <div className="hero-reveal text-left">
+              <p className="text-xs tracking-[0.2em] font-semibold text-[#5BB3FF] uppercase mb-4">
+                BUILT FOR PEOPLE
+              </p>
 
-          {/* Main Title & Tagline */}
-          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight text-white mb-6">
-            KAVTORS
-          </h1>
-          
-          <p className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-brand-cyan max-w-3xl mx-auto mb-6">
-            Building Modern Digital Products
-          </p>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.1rem] xl:text-[3.65rem] font-bold tracking-[-0.025em] leading-[1.06] text-white mb-5">
+                Building Modern
+                <br />
+                Digital Products.
+              </h1>
 
-          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Engineering intelligent mobile applications with high-utility AI, native Jetpack Compose architectures, and private, human-centric design.
-          </p>
+              <p className="text-[15px] sm:text-base text-slate-300/90 leading-relaxed max-w-[460px] mb-7">
+                We craft Android apps shaped around real everyday needs — pairing practical AI with clean design and privacy by default.
+              </p>
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-            <Link
-              to="/apps"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-base font-bold bg-gradient-to-r from-brand-royal via-brand-electric to-brand-cyan text-white shadow-lg shadow-brand-royal/40 hover:shadow-brand-royal/60 hover:scale-105 active:scale-95 transition-all duration-200 group"
-            >
-              <span>Explore Our Apps</span>
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-3 mb-8">
+                <Link
+                  to="/apps"
+                  className="group inline-flex items-center justify-center gap-2 bg-white text-[#071A3B] hover:bg-slate-100 h-11 min-h-[44px] px-5 rounded-lg font-semibold text-sm transition-all duration-200 whitespace-nowrap"
+                >
+                  <span>Explore Our Apps</span>
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
 
-            <Link
-              to="/about"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full text-base font-semibold bg-white/10 backdrop-blur-md text-white border border-white/20 hover:bg-white/20 transition-all duration-200"
-            >
-              <span>About KAVTORS</span>
-              <ChevronRight className="w-5 h-5 text-slate-300" />
-            </Link>
-          </div>
-
-          {/* Four Pillars Pills matching the Banner */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto pt-4 border-t border-white/10">
-            {BRAND_INFO.philosophy.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="flex flex-col items-center p-3 sm:p-4 rounded-2xl bg-white/5 backdrop-blur-md border border-white/10 hover:border-brand-cyan/40 hover:bg-white/10 transition-all group"
-              >
-                <div className="w-10 h-10 rounded-xl bg-brand-royal/30 flex items-center justify-center text-brand-cyan mb-2 group-hover:scale-110 transition-transform">
-                  <DynamicIcon name={pillar.iconName} className="w-5 h-5" />
-                </div>
-                <span className="text-sm font-bold text-white tracking-wide">
-                  {pillar.title}
-                </span>
+                <Link
+                  to="/about"
+                  className="group inline-flex items-center justify-center gap-2 border border-white/25 bg-white/[0.03] text-white hover:bg-white/10 hover:border-white/40 h-11 min-h-[44px] px-5 rounded-lg font-medium text-sm transition-all duration-200 whitespace-nowrap"
+                >
+                  <span>About KAVTORS</span>
+                  <ArrowRight className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </Link>
               </div>
-            ))}
+
+              {/* Unified Horizontal Live App Dock */}
+              <div className="rounded-xl border border-white/15 bg-white/[0.04] px-3.5 py-2.5 sm:px-4 sm:py-3 backdrop-blur-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-3.5">
+                  <div className="text-[10px] leading-[1.35] tracking-[0.12em] font-semibold uppercase text-slate-400 shrink-0">
+                    <div>LIVE ON</div>
+                    <div>GOOGLE PLAY</div>
+                  </div>
+
+                  <div className="hidden sm:block h-8 w-px bg-white/15 shrink-0" />
+
+                  <div className="grid grid-cols-1 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 min-w-0">
+                    {productionApps.map((app) => {
+                      const shortName = app.name.split(':')[0];
+                      const subtitle = APP_SUBTITLES[app.id] || 'Production';
+                      return (
+                        <Link
+                          key={app.id}
+                          to={`/apps/${app.id}`}
+                          className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:bg-white/[0.09] hover:border-white/25 hover:-translate-y-[1px] transition-all duration-200 min-w-0"
+                        >
+                          <img
+                            src={app.icon}
+                            alt={`${shortName} icon`}
+                            className="w-7 h-7 rounded-md object-cover shrink-0"
+                          />
+                          <div className="min-w-0">
+                            <div className="text-xs font-semibold text-white leading-tight whitespace-nowrap">
+                              {shortName}
+                            </div>
+                            <div className="text-[10px] text-slate-400 leading-tight whitespace-nowrap">
+                              {subtitle}
+                            </div>
+                          </div>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Dynamic Cinema-Framed Banner */}
+            <div className="hero-reveal-delayed w-full">
+              <LiveBannerStage />
+            </div>
           </div>
         </div>
-
-        {/* Bottom subtle wave/fade separator */}
-        <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-white pointer-events-none" />
       </section>
 
       {/* =========================================================================
@@ -258,7 +298,7 @@ export const HomePage: React.FC = () => {
 
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-brand-lightBlue text-brand-royal flex items-center justify-center shrink-0 border border-brand-royal/15">
-                    <Sparkles className="w-6 h-6" />
+                    <Cpu className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="text-lg font-bold text-brand-textNavy mb-1">
@@ -351,15 +391,15 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
                 <Link
                   to="/apps"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base bg-white text-brand-navy hover:bg-brand-lightBlue hover:shadow-lg transition-all"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-base bg-white text-brand-navy hover:bg-brand-lightBlue hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <span>Explore All 3 Applications</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
                 </Link>
 
                 <Link
                   to="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-base bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-base bg-white/10 hover:bg-white/20 text-white border border-white/20 hover:border-white/30 hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <span>Get In Touch</span>
                 </Link>

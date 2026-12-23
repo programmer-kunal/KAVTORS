@@ -1,24 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -33,38 +19,31 @@ export const Navbar: React.FC = () => {
     { name: 'Contact', path: '/contact' },
   ];
 
-  const isHome = location.pathname === '/';
-  const isTransparent = isHome && !isScrolled;
+  const isLinkActive = (path: string) =>
+    path === '/'
+      ? location.pathname === '/'
+      : location.pathname === path || location.pathname.startsWith(`${path}/`);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isTransparent
-          ? 'bg-brand-navy/60 backdrop-blur-md border-b border-white/10 text-white'
-          : 'bg-white/95 backdrop-blur-xl border-b border-brand-royal/10 text-brand-textNavy shadow-sm'
-      }`}
-    >
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200/80 shadow-[0_1px_2px_rgba(16,30,59,0.04)] text-[#101E3B]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div className="relative w-10 h-10 rounded-xl overflow-hidden shadow-glow-sm transition-transform duration-300 group-hover:scale-105">
-              <img
-                src="/assets/brand/KAVTORS_Logo.png"
-                alt="KAVTORS Logo"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col">
-              <span className={`font-display text-xl font-extrabold tracking-wider transition-colors duration-300 ${
-                isTransparent ? 'text-white' : 'text-brand-navy'
-              }`}>
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2.5 group transition-opacity duration-200 hover:opacity-95"
+          >
+            <img
+              src="/assets/brand/KAVTORS_Mark.png"
+              alt="KAVTORS Logo"
+              className="h-[34px] sm:h-[36px] w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.01]"
+            />
+            <div className="flex flex-col justify-center">
+              <span className="font-display text-[19px] sm:text-[20px] font-bold leading-none tracking-[0.06em] uppercase text-[#071A3B]">
                 KAVTORS
               </span>
-              <span className={`text-[10px] tracking-widest uppercase font-medium -mt-1 transition-colors duration-300 ${
-                isTransparent ? 'text-brand-cyan' : 'text-brand-royal'
-              }`}>
-                People Driven
+              <span className="mt-1 leading-none font-medium text-[9px] sm:text-[9.5px] tracking-[0.22em] uppercase whitespace-nowrap text-[#5B6B87]">
+                PEOPLE DRIVEN
               </span>
             </div>
           </Link>
@@ -72,39 +51,31 @@ export const Navbar: React.FC = () => {
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = isLinkActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 relative ${
+                  className={`px-4 py-2 rounded-lg text-sm transition-colors duration-200 ${
                     isActive
-                      ? isTransparent
-                        ? 'text-white bg-white/15 shadow-sm'
-                        : 'text-brand-royal bg-brand-lightBlue'
-                      : isTransparent
-                      ? 'text-slate-200 hover:text-white hover:bg-white/10'
-                      : 'text-brand-slate hover:text-brand-textNavy hover:bg-slate-50'
+                      ? 'bg-[#F0F6FF] text-[#0755E8] font-semibold'
+                      : 'text-[#101E3B] font-medium hover:bg-slate-100/80'
                   }`}
                 >
                   {link.name}
-                  {isActive && (
-                    <span className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-brand-cyan" />
-                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* CTA Button */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center">
             <Link
               to="/apps"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-brand-royal to-brand-electric text-white shadow-md shadow-brand-royal/25 hover:shadow-lg hover:shadow-brand-royal/40 hover:scale-[1.02] active:scale-[0.98] transition-all duration-200"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold bg-[#0755E8] hover:bg-[#0648C7] text-white transition-all duration-200"
             >
-              <Sparkles className="w-4 h-4 text-brand-cyan animate-pulse" />
               <span>Explore Apps</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
 
@@ -113,11 +84,7 @@ export const Navbar: React.FC = () => {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
-              className={`p-2.5 rounded-xl transition-colors ${
-                isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-brand-navy hover:bg-slate-100'
-              }`}
+              className="p-2.5 rounded-lg text-[#101E3B] hover:bg-slate-100 transition-colors"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -128,55 +95,33 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div
-          className={`md:hidden px-6 pt-4 pb-8 space-y-3 shadow-2xl border-b transition-colors ${
-            isTransparent
-              ? 'bg-[#071A3B] border-white/10 text-white'
-              : 'bg-white border-slate-200 text-brand-textNavy'
-          }`}
-        >
-          <div className="flex flex-col space-y-2">
+        <div className="md:hidden bg-white border-b border-slate-200 px-6 pt-4 pb-8 space-y-3 shadow-2xl text-[#101E3B]">
+          <div className="flex flex-col space-y-1.5">
             {navLinks.map((link) => {
-              const isActive = location.pathname === link.path;
+              const isActive = isLinkActive(link.path);
               return (
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`px-4 py-3 rounded-xl text-base font-bold flex items-center justify-between transition-colors ${
-                    isTransparent
-                      ? isActive
-                        ? 'bg-white/15 text-white'
-                        : 'text-white/90 hover:text-white hover:bg-white/10'
-                      : isActive
-                      ? 'bg-brand-lightBlue text-brand-royal'
-                      : 'text-[#101E3B] hover:bg-slate-50'
+                  className={`px-4 py-3 rounded-lg text-base transition-colors duration-200 ${
+                    isActive
+                      ? 'bg-[#F0F6FF] text-[#0755E8] font-semibold'
+                      : 'text-[#101E3B] font-medium hover:bg-slate-100/80'
                   }`}
                 >
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <span
-                      className={`w-2 h-2 rounded-full ${
-                        isTransparent ? 'bg-brand-cyan' : 'bg-brand-royal'
-                      }`}
-                    />
-                  )}
+                  {link.name}
                 </Link>
               );
             })}
           </div>
 
-          <div
-            className={`pt-4 border-t ${
-              isTransparent ? 'border-white/15' : 'border-slate-100'
-            }`}
-          >
+          <div className="pt-4 border-t border-slate-100">
             <Link
               to="/apps"
-              className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-white bg-gradient-to-r from-brand-royal to-brand-electric shadow-lg shadow-brand-royal/30"
+              className="group w-full flex items-center justify-center gap-2 py-3 px-6 rounded-lg font-semibold text-white bg-[#0755E8] hover:bg-[#0648C7] transition-all duration-200"
             >
-              <Sparkles className="w-4 h-4 text-brand-cyan" />
               <span>Explore All Ecosystem Apps</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </div>
